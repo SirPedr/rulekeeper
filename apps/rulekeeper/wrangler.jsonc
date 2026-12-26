@@ -1,0 +1,31 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "rulekeeper",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-17",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"observability": {
+		"enabled": true
+	},
+	"ai": {
+		"binding": "AI",
+		"remote": true
+	},
+	"vectorize": [
+		{
+			"binding": "RULES",
+			"index_name": "rulekeeper-rules",
+			"remote": true
+		}
+	],
+	// Per-deployment settings. MCP_URL is the exact public endpoint, which Clerk uses as the token audience.
+	"secrets": {
+		"required": [
+			"CLERK_PUBLISHABLE_KEY",
+			"CLERK_SECRET_KEY",
+			"MCP_URL"
+		]
+	}
+}

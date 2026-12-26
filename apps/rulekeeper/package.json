@@ -1,0 +1,31 @@
+{
+  "name": "@rulekeeper/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "convert": "uv run --project ../../packages/pdf-to-markdown ../../packages/pdf-to-markdown/convert.py --disable_image_extraction --output_dir rules",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "ingest": "node scripts/ingest.ts",
+    "test": "vitest run",
+    "typecheck": "wrangler types && tsc"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.41.0",
+    "@clerk/mcp-tools": "^1.2.1",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
