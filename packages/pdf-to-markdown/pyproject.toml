@@ -1,0 +1,9 @@
+[project]
+name = "pdf-to-markdown"
+version = "0.0.0"
+description = "Pinned Marker install for converting rulebook PDFs to Markdown"
+requires-python = ">=3.13,<3.14"
+dependencies = ["marker-pdf==2.2.1"]
+
+[tool.uv]
+package = false
