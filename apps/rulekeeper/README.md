@@ -1,6 +1,6 @@
 # rulekeeper
 
-HTTP MCP server for tabletop RPG rules, on Cloudflare Workers. Users sign in with Clerk. Its one tool, `search_rules`, finds passages by meaning and returns each with its section and page. The calling model writes the answer and cites them.
+HTTP MCP server for tabletop RPG rules, on Cloudflare Workers. Users sign in with Clerk, and the agent in `apps/web` signs in with a shared token. Its one tool, `search_rules`, finds passages by meaning and returns each with its section and page. The calling model writes the answer and cites them.
 
 Run the commands below from `apps/rulekeeper`.
 
@@ -13,7 +13,7 @@ Run the commands below from `apps/rulekeeper`.
    pnpm wrangler vectorize create rulekeeper-rules --dimensions=1024 --metric=cosine --update-config=false
    ```
 
-2. Copy `.dev.vars.example` to `.dev.vars` and add your Clerk development keys.
+2. Copy `.dev.vars.example` to `.dev.vars` and add your Clerk development keys. For the web app, set `AGENT_TOKEN` to a random value, such as the output of `openssl rand -hex 32`.
 3. In the Clerk Dashboard, go to **Agents > MCP servers** and add `http://localhost:8787/mcp`.
 4. Run `pnpm dev`. Search calls the real Workers AI and Vectorize, so they incur usage.
 
@@ -50,6 +50,7 @@ To add a ruleset, add it to `RULESETS` in `src/rules.ts`.
 pnpm wrangler secret put CLERK_PUBLISHABLE_KEY
 pnpm wrangler secret put CLERK_SECRET_KEY
 pnpm wrangler secret put MCP_URL
+pnpm wrangler secret put AGENT_TOKEN
 pnpm run deploy
 clerk agents mcp configure <MCP_URL> --instance prod
 clerk agents mcp check <MCP_URL> --instance prod

@@ -21,11 +21,13 @@
 		}
 	],
 	// Per-deployment settings. MCP_URL is the exact public endpoint, which Clerk uses as the token audience.
+	// AGENT_TOKEN is the shared secret the web app's agent signs in with.
 	"secrets": {
 		"required": [
 			"CLERK_PUBLISHABLE_KEY",
 			"CLERK_SECRET_KEY",
-			"MCP_URL"
+			"MCP_URL",
+			"AGENT_TOKEN"
 		]
 	}
 }

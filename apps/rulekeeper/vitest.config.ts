@@ -13,6 +13,7 @@ export default defineConfig({
           CLERK_PUBLISHABLE_KEY: `pk_test_${btoa("clerk.example.com$")}`,
           CLERK_SECRET_KEY: "sk_test_synthetic",
           MCP_URL: "https://rulekeeper.example.com/mcp",
+          AGENT_TOKEN: "synthetic-agent-token",
         },
       },
     }),

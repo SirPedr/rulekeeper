@@ -57,3 +57,24 @@ it("returns structured passages from the requested ruleset, each with its refere
   expect(JSON.parse(content[0].text)).toEqual(structuredContent);
   expect(query).toHaveBeenCalledWith([0.1, 0.2], expect.objectContaining({ namespace: "avatar-legends", topK: 5 }));
 });
+
+it("lets the agent in with its token, and nobody with a wrong one", async () => {
+  const listTools = (token: string) =>
+    exports.default.fetch(
+      new Request(MCP_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+          Accept: "application/json, text/event-stream",
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      }),
+    );
+
+  const accepted = await listTools("synthetic-agent-token");
+  expect(accepted.status).toBe(200);
+  expect(await accepted.text()).toContain('"search_rules"');
+
+  expect((await listTools("synthetic-agent-token-2")).status).toBe(401);
+});
