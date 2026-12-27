@@ -12,7 +12,7 @@ Needs Node 24 (`nvm use`).
 2. Copy `.env.example` to `.env.local` and fill it in. Use the same Clerk application and `AGENT_TOKEN` as the MCP server.
 3. Run `pnpm dev` from the repository root to start both, then open <http://localhost:3000>.
 
-The model is set in `agent/agent.ts`, along with the most one conversation can spend. There is no limit per user yet. The agent's behavior is in `agent/instructions.md`.
+The model is set in `agent/agent.ts`, along with the most tokens one conversation can use. There is no limit per user yet. The agent's behavior is in `agent/instructions.md`.
 
 ## Deploy
 
@@ -21,5 +21,4 @@ Deploy the MCP server first. Then create a Vercel project with `apps/web` as its
 - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`
 - `MCP_URL`: the deployed MCP server's endpoint
 - `AGENT_TOKEN`: the same value as the MCP server's
-
-The project signs in to AI Gateway by itself, so it needs no model key.
+- `ANTHROPIC_API_KEY`
