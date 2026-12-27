@@ -4,41 +4,60 @@ const MAX_CHARS = 2000;
 
 /**
  * Splits Markdown into passages at headings, then at blank lines once a passage would exceed MAX_CHARS.
- * A single longer paragraph or table stays whole.
+ * A single longer paragraph or table stays whole. Lines like <!-- page 97 --> set the page of the text after them.
  */
 export function chunkMarkdown(source: string, markdown: string): Passage[] {
   const passages: Passage[] = [];
   const headings: string[] = [];
-  let body: string[] = [];
+  let page: string | undefined;
+  let paragraph: string[] = [];
+  let passage: { text: string; firstPage?: string; lastPage?: string } | undefined;
 
-  const flush = () => {
-    const section = headings.filter(Boolean).join(" > ");
-    let text = "";
-    for (const paragraph of body.join("\n").split(/\n\s*\n/)) {
-      const next = paragraph.trim();
-      if (!next) continue;
-      if (text && text.length + next.length + 2 > MAX_CHARS) {
-        passages.push({ section, source, text });
-        text = "";
-      }
-      text = text ? `${text}\n\n${next}` : next;
+  const endPassage = () => {
+    if (!passage) return;
+    const { text, firstPage, lastPage } = passage;
+    passages.push({
+      section: headings.filter(Boolean).join(" > "),
+      source,
+      text,
+      ...(firstPage && lastPage && { page: firstPage === lastPage ? firstPage : `${firstPage}–${lastPage}` }),
+    });
+    passage = undefined;
+  };
+
+  const endParagraph = () => {
+    const text = paragraph.join("\n").trim();
+    paragraph = [];
+    if (!text) return;
+    if (passage && passage.text.length + text.length + 2 > MAX_CHARS) endPassage();
+    if (passage) {
+      passage.text += `\n\n${text}`;
+      passage.lastPage = page;
+    } else {
+      passage = { text, firstPage: page, lastPage: page };
     }
-    if (text) passages.push({ section, source, text });
-    body = [];
   };
 
   for (const line of markdown.split(/\r?\n/)) {
+    const pageMarker = /^<!-- page (.+) -->$/.exec(line);
     const heading = /^(#{1,6})\s+(.+?)\s*#*$/.exec(line);
-    if (!heading) {
-      body.push(line);
-      continue;
+    if (pageMarker) {
+      endParagraph();
+      page = pageMarker[1];
+    } else if (heading) {
+      endParagraph();
+      endPassage();
+      const depth = heading[1]!.length;
+      headings.length = Math.min(headings.length, depth - 1);
+      headings[depth - 1] = heading[2]!;
+    } else if (line.trim()) {
+      paragraph.push(line);
+    } else {
+      endParagraph();
     }
-    flush();
-    const depth = heading[1]!.length;
-    headings.length = Math.min(headings.length, depth - 1);
-    headings[depth - 1] = heading[2]!;
   }
-  flush();
+  endParagraph();
+  endPassage();
 
   return passages;
 }

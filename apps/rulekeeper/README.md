@@ -1,6 +1,6 @@
 # rulekeeper
 
-HTTP MCP server for tabletop RPG rules, on Cloudflare Workers. Users sign in with Clerk. Its one tool, `search_rules`, finds passages by meaning, and the calling model writes the answer.
+HTTP MCP server for tabletop RPG rules, on Cloudflare Workers. Users sign in with Clerk. Its one tool, `search_rules`, finds passages by meaning and returns each with its section and page. The calling model writes the answer and cites them.
 
 Run the commands below from `apps/rulekeeper`.
 
@@ -27,7 +27,12 @@ pnpm convert rules/avatar-legends.pdf
 
 The result is `rules/avatar-legends/avatar-legends.md`. Converting again overwrites it, including your edits. Extra arguments go to Marker, such as `--page_range "0-20"` to try a few pages or `--force_ocr` if the text comes out garbled.
 
-Check the Markdown before indexing it. Headings become section labels, so they need to be real `#` lines. Then index every Markdown file in `rules/avatar-legends/`:
+Check the Markdown before indexing it. References come from two things, so keep both when you edit:
+
+- **Sections:** headings, which need to be real `#` lines.
+- **Pages:** lines such as `<!-- page 97 -->`. They use the book's printed page numbers if the PDF has page labels, or the position in the PDF if it doesn't.
+
+Then index every Markdown file in `rules/avatar-legends/`:
 
 ```sh
 pnpm ingest avatar-legends

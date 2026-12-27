@@ -32,8 +32,8 @@ it("challenges a tool call without a token and points at Clerk", async () => {
   });
 });
 
-it("returns passages from the requested ruleset only", async () => {
-  const passage = { section: "Conditions", source: "core.md", text: "Mark a condition." };
+it("returns structured passages from the requested ruleset, each with its reference", async () => {
+  const passage = { section: "Conditions", source: "core.md", text: "Mark a condition.", page: "97–98" };
   const query = vi.fn(async () => ({ count: 1, matches: [{ id: "a", score: 0.9, metadata: passage }] }));
   const env = {
     AI: { run: async () => ({ data: [[0.1, 0.2]] }) },
@@ -43,6 +43,17 @@ it("returns passages from the requested ruleset only", async () => {
   const handler = createMcpHandler(() => createServer(env));
   const response = await handler.fetch(callSearch({ ruleset: "avatar-legends", query: "conditions" }));
 
-  expect(await response.text()).toContain("Mark a condition.");
+  const [event] = /{.*}/.exec(await response.text())!;
+  const { structuredContent, content } = JSON.parse(event).result;
+  expect(structuredContent).toEqual({
+    results: [
+      {
+        text: "Mark a condition.",
+        score: 0.9,
+        reference: { ruleset: "Avatar Legends: The Roleplaying Game", section: "Conditions", page: "97–98" },
+      },
+    ],
+  });
+  expect(JSON.parse(content[0].text)).toEqual(structuredContent);
   expect(query).toHaveBeenCalledWith([0.1, 0.2], expect.objectContaining({ namespace: "avatar-legends", topK: 5 }));
 });
