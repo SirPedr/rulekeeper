@@ -1,0 +1,29 @@
+@layer widgets {
+  .earlier-rulings {
+    max-width: var(--measure);
+    margin-block-start: 3.5rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .earlier-rulings__item {
+    border-block-end: 1px solid var(--line);
+
+    &[open] {
+      padding-block-end: 1.5rem;
+    }
+  }
+
+  .earlier-rulings__question {
+    padding-block: 0.875rem;
+    color: var(--muted);
+    cursor: pointer;
+
+    &:hover {
+      color: inherit;
+    }
+  }
+
+  .earlier-rulings__item[open] > .earlier-rulings__question {
+    color: inherit;
+  }
+}

@@ -1,6 +1,6 @@
-import { Chat } from "../../chat.tsx";
+import { RulingDeskPage } from "@/_pages/ruling-desk";
 
 export default async function SavedChatPage({ params }: PageProps<"/chat/[sessionId]">) {
   const { sessionId } = await params;
-  return <Chat key={sessionId} sessionId={sessionId} />;
+  return <RulingDeskPage key={sessionId} sessionId={sessionId} />;
 }

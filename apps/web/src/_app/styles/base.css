@@ -1,0 +1,29 @@
+::selection {
+  background: var(--land);
+  color: var(--ink);
+}
+
+body {
+  background: var(--ground);
+  color: var(--text);
+  font: 400 var(--text-body) / 1.55 var(--font-onest), sans-serif;
+  accent-color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2) {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

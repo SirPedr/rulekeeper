@@ -1,0 +1,112 @@
+@layer widgets {
+  .land {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: 0 auto;
+    width: var(--land-width);
+    color: var(--ink);
+
+    /* Narrow screens: the land becomes a band with the coast along its lower edge. */
+    @media (width < 60rem) {
+      position: relative;
+      width: auto;
+      background: var(--land);
+    }
+  }
+
+  .land ::selection {
+    background: var(--ink);
+    color: var(--land);
+  }
+
+  .land__coast {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--land);
+  }
+
+  .land__coast--side {
+    @media (width < 60rem) {
+      display: none;
+    }
+  }
+
+  .land__coast--top {
+    display: none;
+
+    @media (width < 60rem) {
+      inset-block: calc(100% - 1px) auto;
+      inset-inline: 0;
+      display: block;
+      height: 4.5rem;
+    }
+  }
+
+  .land__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 72%;
+    height: 100%;
+    padding-block: 1.75rem;
+    padding-inline: 2.5rem 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    @media (width < 60rem) {
+      width: auto;
+      height: auto;
+      padding-block: 1.25rem 0;
+      padding-inline: 1.25rem;
+    }
+  }
+
+  .land__brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2rem;
+  }
+
+  .land__name {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .land__game {
+    margin-block-start: clamp(2rem, 13vh, 8.5rem);
+    font-size: var(--text-display);
+    line-height: 1;
+
+    @media (width < 60rem) {
+      margin-block-start: 1.5rem;
+      font-size: 2.25rem;
+    }
+  }
+
+  .land__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 1.5rem;
+
+    @media (width < 60rem) {
+      margin-block-start: 1rem;
+    }
+  }
+
+  .land__lake {
+    flex: 0 1 6rem;
+    align-self: flex-end;
+    width: 8rem;
+    margin-block-start: auto;
+    border-radius: 58% 42% 51% 49% / 46% 58% 42% 54%;
+    background: var(--ground);
+
+    @media (width < 60rem) {
+      display: none;
+    }
+  }
+}

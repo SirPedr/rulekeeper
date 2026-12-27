@@ -1,0 +1,90 @@
+@layer widgets {
+  .ask-form {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    display: flex;
+    align-items: flex-end;
+    padding-block: 1.75rem 1rem;
+    padding-inline: 0;
+    background: var(--ground);
+
+    @media (width < 60rem) {
+      padding-block: 1rem 0.75rem;
+    }
+  }
+
+  .ask-form__field {
+    flex: 1;
+    min-width: 0;
+    max-height: 12rem;
+    padding-block: 1rem;
+    padding-inline: 1.625rem 4.25rem;
+    border: var(--edge) solid var(--field-edge);
+    border-radius: var(--radius-field);
+    background: var(--field);
+    color: inherit;
+    caret-color: currentColor;
+    font: inherit;
+    font-size: 1.125rem;
+    resize: none;
+    field-sizing: content;
+
+    &::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      border-color: var(--text);
+      outline-width: var(--edge);
+      outline-offset: 0;
+    }
+
+    &:disabled {
+      border-style: dashed;
+    }
+  }
+
+  .ask-form__send {
+    position: absolute;
+    inset-inline-end: 0.5rem;
+    inset-block-end: 1.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: var(--land);
+    color: var(--ink);
+
+    &:not(:disabled):hover {
+      background: var(--ink);
+      color: var(--land);
+    }
+
+    &:focus-visible {
+      outline-color: var(--text);
+    }
+
+    &:disabled {
+      background: transparent;
+      color: var(--muted);
+      cursor: default;
+    }
+
+    @media (width < 60rem) {
+      inset-block-end: 1.25rem;
+    }
+  }
+
+  .ask-form__icon {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

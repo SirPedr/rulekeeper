@@ -1,0 +1,8 @@
+@layer shared {
+  .status-message {
+    margin-block-start: 0.75rem;
+    font-size: var(--text-compact);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+}

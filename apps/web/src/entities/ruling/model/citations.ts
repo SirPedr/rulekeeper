@@ -1,5 +1,3 @@
-import type { EveMessage } from "eve/react";
-
 export interface Reference {
   section?: string;
   page?: string;
@@ -10,7 +8,6 @@ export interface Citation extends Reference {
   found: boolean;
 }
 
-export const SEARCH_TOOL = "rulekeeper__search_rules";
 /** The agent cites as `[Section, p. 97](#cite)`. See agent/instructions.md. */
 export const CITE_HREF = "#cite";
 
@@ -18,17 +15,6 @@ export function parseReference(label: string): Reference {
   const match = /^(?:(.*),\s*)?pp?\.\s*(\S.*)$/.exec(label.trim());
   if (!match) return { section: label.trim() };
   return { ...(match[1] && { section: match[1] }), page: match[2]! };
-}
-
-/** Every reference the searches in these messages returned. The passages themselves are never shown. */
-export function searchedReferences(messages: readonly EveMessage[]): Reference[] {
-  return messages.flatMap((message) =>
-    message.parts.flatMap((part) => {
-      if (part.type !== "tool" || part.name !== SEARCH_TOOL || part.state !== "completed") return [];
-      const { results } = (part.output ?? {}) as { results?: { reference: Reference }[] };
-      return results?.map(({ reference }) => reference) ?? [];
-    }),
-  );
 }
 
 function coversPage(range: string, page: string): boolean {

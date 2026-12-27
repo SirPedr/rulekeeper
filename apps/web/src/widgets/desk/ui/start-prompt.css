@@ -1,0 +1,35 @@
+@layer widgets {
+  .start-prompt {
+    max-width: var(--measure);
+    margin-block-start: 2rem;
+
+    @media (width < 60rem) {
+      margin-block-start: 1rem;
+    }
+  }
+
+  .start-prompt__title {
+    font-size: var(--text-headline);
+    line-height: 1.2;
+
+    @media (width < 36rem) {
+      font-size: 1.625rem;
+    }
+  }
+
+  .start-prompt__text {
+    margin-block-start: 0.75rem;
+  }
+
+  .start-prompt__examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 1.75rem;
+  }
+
+  .start-prompt__example {
+    border-color: var(--field-edge);
+    text-align: start;
+  }
+}

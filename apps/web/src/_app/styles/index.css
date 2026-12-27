@@ -1,0 +1,7 @@
+/* One cascade layer per FSD layer, lowest first. A later layer overrides an earlier one whatever the specificity. */
+@layer reset, tokens, base, shared, entities, widgets, pages;
+
+@import "./reset.css" layer(reset);
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+@import "./clerk.css";

@@ -1,0 +1,15 @@
+/*
+  Clerk's account button and menu. Not in a layer, because Clerk's own styles aren't either.
+  These are the values the buttons had when every `button` on the page was styled by tag. Clerk sets the rest itself.
+*/
+.cl-userButtonTrigger {
+  border-style: solid;
+  border-color: currentColor;
+}
+
+.cl-userButtonTrigger,
+.cl-userButtonPopoverActionButton {
+  transition-timing-function: var(--ease), var(--ease);
+  transition-delay: 0s, 0s;
+  transition-behavior: normal, normal;
+}

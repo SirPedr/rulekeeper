@@ -1,0 +1,14 @@
+@layer widgets {
+  .desk-error {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: var(--measure);
+    margin-block-start: 1rem;
+  }
+
+  .desk-error__message {
+    flex-basis: 100%;
+    color: var(--error);
+  }
+}

@@ -1,0 +1,41 @@
+@layer shared {
+  .button {
+    --button-wash: transparent;
+
+    padding: 0.5625rem 1.125rem;
+    border: var(--edge) solid currentColor;
+    border-radius: var(--radius-capsule);
+    background: transparent;
+    color: inherit;
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.4;
+    font-family: inherit;
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
+
+    &:hover {
+      background: var(--button-wash);
+    }
+  }
+
+  .button--on-land {
+    --button-wash: var(--ink-wash);
+  }
+
+  .button--on-ground {
+    --button-wash: var(--field);
+  }
+
+  .button--solid {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--on-ink);
+
+    &:hover {
+      background: var(--ink-hover);
+    }
+  }
+}

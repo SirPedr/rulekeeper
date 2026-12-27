@@ -1,0 +1,32 @@
+/* `--mark`, the colour of page references, belongs to the active game and is set by the page. */
+:root {
+  color-scheme: light dark;
+  --land: light-dark(#ffd93b, #f0c419);
+  --ink: #211d0a;
+  --ink-wash: #211d0a1a;
+  --ink-hover: #453e1c;
+  --on-ink: #fff;
+  --ground: light-dark(#fff, #1b1910);
+  --text: light-dark(#211d0a, #f6f1dc);
+  --muted: light-dark(#665e35, #b9b08a);
+  --field: light-dark(#fdf7dc, #2a2719);
+  --field-edge: light-dark(#8c8146, #857c52);
+  --line: light-dark(#eae3bf, #3b3723);
+  --error: light-dark(#a3271f, #ffab9e);
+
+  --edge: 1.5px;
+  --radius-capsule: 99px;
+  --radius-field: 1.875rem;
+  --radius-block: 1.4rem;
+
+  --land-width: clamp(20rem, 37vw, 34rem);
+  --measure: 41.25rem;
+
+  --text-label: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-compact: 1.375rem;
+  --text-headline: 2.125rem;
+  --text-display: 3rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
