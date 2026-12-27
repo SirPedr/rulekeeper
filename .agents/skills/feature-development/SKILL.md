@@ -1,11 +1,11 @@
 ---
 name: feature-development
-description: Where code goes and how it is structured, marked up and styled in the Rulekeeper web app, with dos and don'ts for Feature-Sliced Design layers, imports, components, semantic HTML, accessibility and CSS. Use whenever a feature, component, hook, style or route is added or changed in apps/web, even for a small change.
+description: How to build features in the Rulekeeper web app test-first: what to test and how, where code goes, and how it is structured, marked up and styled, with dos and don'ts for testing with Vitest and Testing Library, Feature-Sliced Design layers, imports, components, semantic HTML, accessibility and CSS. Use whenever a feature, component, hook, style or route is added or changed in apps/web, a bug is fixed, or a test is written in apps/web or apps/rulekeeper, even for a small change.
 ---
 
 # Feature development for Rulekeeper
 
-This skill is about structure: which folder code belongs in, what may import what, how a component is written, marked up and styled.
+Work test-first. This skill says how: write a failing test for what the user should be able to do, then the code. It also covers structure: which folder code belongs in, what may import what, how a component is written, marked up and styled.
 
 It has partners:
 
@@ -36,11 +36,62 @@ apps/web/
     shared/
       ui/                   Button, StatusMessage.
       lib/                  cx, for joining class names.
+  test/                     Tests. Nothing in src.
+    ui/                     What a user does on screen, by theme. support/ has the fake agent and `visit`.
+    server/                 Sign-in and access rules, run in Node.
 ```
 
 `_app` and `_pages` carry an underscore so Next.js doesn't mistake them for its own `app` and `pages` folders.
 
 Inside a slice, code is grouped by purpose into segments: `ui` (components and their CSS), `model` (state, data, types), `lib` (helpers), `api` (requests), `config`.
+
+## Work test-first
+
+1. **List the use cases.** Write what the user can do after this change, and what can go wrong, as sentences. Each becomes a test title.
+2. **Red.** Write the first test and run it: `pnpm --filter @rulekeeper/web test:watch`. Check that it fails because the behaviour is missing, not because of a typo. A test you never saw fail proves nothing.
+3. **Green.** Write the least code that passes.
+4. **Refactor.** Move code to its layer, name things, remove duplication. The tests must not need to change. If they do, they test how the code works instead of what it does.
+5. **Repeat** for the next use case.
+
+Fixing a bug starts the same way: reproduce it in a failing test first, so you know you found the cause.
+
+Skip the test first only when the outcome can't be written down yet: exploring an idea, or purely visual work such as colours, spacing and the coast. Once you settle on behaviour, test it before you finish.
+
+## What to test
+
+We follow Kent C. Dodds' [Testing Trophy](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications): "The more your tests resemble the way your software is used, the more confidence they can give you."
+
+- **Static:** TypeScript and `steiger` catch typos and wrong imports. Don't write tests for those.
+- **Integration: nearly every test.** Open a real route, act as the user, check what they see.
+- **Unit: rare.** Only for a pure function with many cases, like `chunkMarkdown` in `apps/rulekeeper`.
+- **End to end:** none for now.
+
+Cover use cases, not lines. `pnpm test:coverage` shows code no test runs. Ask which use case that code serves, and test that. There is no percentage to reach.
+
+## Writing a test
+
+In `apps/web`, start from `test/ui/asking.test.tsx`. `startAgent()` stands in for the agent's server and `visit()` opens a route. The test then plays both sides: the user with `user`, the agent with `turn.searches()`, `turn.finds()` and `turn.rules()`.
+
+In `apps/rulekeeper`, send MCP requests to the deployed entry point with `searchRules()`. `fakeCloudflare()` is an in-memory Workers AI and Vectorize.
+
+Do:
+- Title a test with what the user gets: "gives the question back when it can't be sent".
+- Find things as the user does: `getByRole` with a name first, then `getByText`. If you can't find an element that way, fix its markup.
+- Act with `user-event`. Await what appears with `findBy…`. Use `queryBy…` only to check that something is absent.
+- Write one longer test for a whole flow, with several assertions, rather than one test per assertion.
+- Set up inside the test, so it reads from top to bottom.
+- Test the failure next to the success: request refused, nothing found, stopped halfway.
+- Mock only what isn't ours or can't run here, at its edge: HTTP with MSW, Clerk's browser package, Workers AI, Vectorize. Add a one-off response with `network.use(...)` in the test that needs it.
+- Extend `test/ui/support/agent.ts` when the agent does something new. It checks itself against eve's protocol.
+
+Don't:
+- Test implementation details: state, hooks, props, class names, storage keys, or which function was called. Users can't see those.
+- Mock our own modules, components or hooks.
+- Add a `data-testid`, a snapshot, or `container.querySelector`.
+- Test a component alone when a page test already shows it working.
+- Share variables through `beforeEach`, or nest `describe` blocks.
+- Wait for a fixed time. Wait for what the user would see.
+- Change a test to match broken behaviour, or delete it to get to green.
 
 ## Where does new code go
 
@@ -157,13 +208,16 @@ Don't:
 
 ## Before you finish
 
-Run these from the repository root. All three must pass:
+Run these from the repository root. All four must pass:
 
 ```sh
+pnpm --filter @rulekeeper/web test
 pnpm --filter @rulekeeper/web typecheck
 pnpm --filter @rulekeeper/web lint
 pnpm --filter @rulekeeper/web build
 ```
+
+If you changed `apps/rulekeeper`, run `pnpm --filter @rulekeeper/mcp test` and `typecheck` too.
 
 If the linter reports a problem, fix the structure. Don't turn the rule off.
 
