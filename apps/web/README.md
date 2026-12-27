@@ -1,6 +1,6 @@
 # web
 
-Chat app for asking rules questions. It's a Next.js app with an [eve](https://eve.dev) agent in `agent/`, which looks up rules through the MCP server in `apps/rulekeeper`.
+Web app for asking rules questions, one game at a time. Each ruling cites the section and page to check. It's a Next.js app with an [eve](https://eve.dev) agent in `agent/`, which looks up rules through the MCP server in `apps/rulekeeper`.
 
 Users sign in with Clerk. The agent then calls the MCP server with its own token, `AGENT_TOKEN`, not the user's.
 
@@ -13,6 +13,12 @@ Needs Node 24 (`nvm use`).
 3. Run `pnpm dev` from the repository root to start both, then open <http://localhost:3000>. This always uses the local MCP server, whatever `MCP_URL` is in `.env.local`. To use that `MCP_URL`, run `pnpm dev` here instead.
 
 The model is set in `agent/agent.ts`, along with the most tokens one conversation can use. There is no limit per user yet. The agent's behavior is in `agent/instructions.md`.
+
+## Games
+
+`app/rulesets.ts` lists the games. After [adding a ruleset](../rulekeeper/README.md#add-rules) to the MCP server, set `indexed: true` on the game with the same ID. Games without a rulebook can be picked but not asked about.
+
+Earlier questions are listed per device, from `localStorage`.
 
 ## Deploy
 
