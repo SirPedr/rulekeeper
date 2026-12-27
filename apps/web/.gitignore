@@ -3,3 +3,6 @@
 /.output/
 /.vercel/
 /next-env.d.ts
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/review/

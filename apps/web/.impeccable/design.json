@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T02:50:00.573990+00:00",
+  "title": "Design System: Rulekeeper",
+  "extensions": {
+    "colorMeta": {
+      "land": {
+        "role": "primary",
+        "displayName": "Park Yellow",
+        "canonical": "#ffd93b",
+        "tonalRamp": [
+          "#4c3e00",
+          "#876d00",
+          "#c19c00",
+          "#fbcb00",
+          "#ffd837",
+          "#ffe371",
+          "#ffefab",
+          "#fffae6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Map Ink",
+        "canonical": "#211d0a",
+        "tonalRamp": [
+          "#3b3412",
+          "#675b1f",
+          "#94822d",
+          "#c1aa3a",
+          "#d0be65",
+          "#ded192",
+          "#ece4bf",
+          "#f9f7eb"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Pale Field",
+        "canonical": "#fdf7dc",
+        "tonalRamp": [
+          "#483c04",
+          "#806a07",
+          "#b7970a",
+          "#eec50e",
+          "#f4d441",
+          "#f7e079",
+          "#faedb0",
+          "#fef9e7"
+        ]
+      },
+      "mark-avatar-legends": {
+        "role": "tertiary",
+        "displayName": "Sky Mark",
+        "canonical": "#a5dcff",
+        "tonalRamp": [
+          "#002f4c",
+          "#005287",
+          "#0076c1",
+          "#009afb",
+          "#37b1ff",
+          "#71c8ff",
+          "#abdeff",
+          "#e6f5ff"
+        ]
+      },
+      "mark-dnd-5e": {
+        "role": "tertiary",
+        "displayName": "Coral Mark",
+        "canonical": "#ffb5a3",
+        "tonalRamp": [
+          "#4c0f00",
+          "#871a00",
+          "#c12600",
+          "#fb3100",
+          "#ff5e37",
+          "#ff8d71",
+          "#ffbcab",
+          "#ffeae6"
+        ]
+      },
+      "mark-pathfinder-2e": {
+        "role": "tertiary",
+        "displayName": "Meadow Mark",
+        "canonical": "#b7e79f",
+        "tonalRamp": [
+          "#1f3d0f",
+          "#366c1b",
+          "#4d9a27",
+          "#65c932",
+          "#87d75f",
+          "#aae38d",
+          "#cdeebc",
+          "#f0faeb"
+        ]
+      },
+      "mark-call-of-cthulhu": {
+        "role": "tertiary",
+        "displayName": "Lilac Mark",
+        "canonical": "#dcc6ff",
+        "tonalRamp": [
+          "#1e004c",
+          "#340087",
+          "#4b00c1",
+          "#6100fb",
+          "#8437ff",
+          "#a871ff",
+          "#ccabff",
+          "#efe6ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The active game's name."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "A ruling's opening sentence."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Button colour changes, 160ms."
+      },
+      {
+        "name": "tide",
+        "value": "requestAnimationFrame in app/coast.tsx",
+        "purpose": "The coast while the rulebook is searched."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "band",
+        "value": "60rem"
+      },
+      {
+        "name": "phone",
+        "value": "36rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The main action on land.",
+      "html": "<button class=\"ds-solid\">Switch game</button>",
+      "css": ".ds-solid{font:500 15px/1.4 Onest,sans-serif;border-radius:99px;padding:9px 18px;cursor:pointer;border:1.5px solid #211d0a;background:#211d0a;color:#fff}.ds-solid:hover{background:#453e1c}.ds-solid:focus-visible{outline:2.5px solid #211d0a;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Every other action.",
+      "html": "<button class=\"ds-outline\">New topic</button>",
+      "css": ".ds-outline{font:500 15px/1.4 Onest,sans-serif;border-radius:99px;padding:9px 18px;cursor:pointer;border:1.5px solid #211d0a;background:transparent;color:#211d0a}.ds-outline:hover{background:#211d0a1a}.ds-outline:focus-visible{outline:2.5px solid #211d0a;outline-offset:3px}"
+    },
+    {
+      "name": "Question Field",
+      "kind": "input",
+      "refersTo": "question-field",
+      "description": "Asks about the active game.",
+      "html": "<input class=\"ds-field\" aria-label=\"Rules question\" placeholder=\"Ask about Avatar Legends\">",
+      "css": ".ds-field{font:400 18px/1.55 Onest,sans-serif;width:100%;padding:16px 26px;border:1.5px solid #8c8146;border-radius:30px;background:#fdf7dc;color:#211d0a}.ds-field::placeholder{color:#665e35}.ds-field:focus-visible{border-color:#211d0a;outline:1.5px solid #211d0a}"
+    },
+    {
+      "name": "Page Capsule",
+      "kind": "chip",
+      "refersTo": "page-capsule",
+      "description": "A section and page to check.",
+      "html": "<span class=\"ds-page\">Fadiga <strong>p. 100</strong></span>",
+      "css": ".ds-page{display:inline-flex;gap:8px;font:500 17px/1.55 Onest,sans-serif;padding:9px 18px;border-radius:22px;background:#a5dcff;color:#211d0a}.ds-page strong{font-weight:600}"
+    },
+    {
+      "name": "Topic Link",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "An earlier question, on land.",
+      "html": "<a class=\"ds-topic\" href=\"#\">What does each condition do?</a>",
+      "css": ".ds-topic{font:400 17px/1.35 Onest,sans-serif;color:#211d0a;text-decoration:none}.ds-topic:hover,.ds-topic:focus-visible{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Park Map",
+    "overview": "Each game is a territory: one flowing shape of flat yellow with a coastline of its own. Everything you read sits on plain ground beside it.",
+    "keyCharacteristics": [
+      "Flat yellow land",
+      "One coast per game",
+      "Capsule controls",
+      "No shadows or cards"
+    ],
+    "rules": [
+      {
+        "name": "The Mark Rule",
+        "body": "A mark colour means a page to check. Use it for nothing else.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do give every new game its own coast and mark colour."
+    ],
+    "donts": [
+      "Don't recolour the land per game.",
+      "Don't show rulebook passages."
+    ]
+  }
+}
