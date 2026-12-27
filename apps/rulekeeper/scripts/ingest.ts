@@ -1,11 +1,9 @@
-import { createHash } from "node:crypto";
 import { glob, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getPlatformProxy } from "wrangler";
 import { chunkMarkdown } from "../src/chunk.ts";
-import { embed, RULESET_IDS } from "../src/rules.ts";
-
-const BATCH_SIZE = 50;
+import { indexPassages } from "../src/ingest.ts";
+import { RULESET_IDS } from "../src/rules.ts";
 
 const ruleset = RULESET_IDS.find((id) => id === process.argv[2]);
 if (!ruleset) {
@@ -25,22 +23,7 @@ if (passages.length === 0) {
 
 const { env, dispose } = await getPlatformProxy<Env>();
 try {
-  for (let start = 0; start < passages.length; start += BATCH_SIZE) {
-    const batch = passages.slice(start, start + BATCH_SIZE);
-    const vectors = await embed(
-      env.AI,
-      batch.map(({ section, text }) => `${section}\n\n${text}`),
-    );
-    await env.RULES.upsert(
-      batch.map((passage, i) => ({
-        id: createHash("sha256").update(JSON.stringify([ruleset, passage])).digest("hex"),
-        namespace: ruleset,
-        values: vectors[i]!,
-        metadata: passage,
-      })),
-    );
-    console.log(`${start + batch.length}/${passages.length} passages`);
-  }
+  await indexPassages(env, ruleset, passages, (indexed) => console.log(`${indexed}/${passages.length} passages`));
 } finally {
   await dispose();
 }
