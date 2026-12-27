@@ -1,0 +1,5 @@
+/.next/
+/.eve/
+/.output/
+/.vercel/
+/next-env.d.ts
