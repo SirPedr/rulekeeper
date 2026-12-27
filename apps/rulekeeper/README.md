@@ -44,7 +44,7 @@ To add a ruleset, add it to `RULESETS` in `src/rules.ts`.
 
 ## Deploy
 
-`MCP_URL` is the exact public endpoint, such as `https://rulekeeper.<account>.workers.dev/mcp`. Clerk issues tokens for that URL only.
+`MCP_URL` is the exact public endpoint, `https://mcp.rulekeeper.stacksorcery.dev/mcp`. Its domain is set under `routes` in `wrangler.jsonc`. Clerk issues tokens for that URL only.
 
 ```sh
 pnpm wrangler secret put CLERK_PUBLISHABLE_KEY
