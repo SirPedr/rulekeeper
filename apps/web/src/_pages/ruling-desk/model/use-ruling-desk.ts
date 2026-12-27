@@ -15,6 +15,8 @@ export function useRulingDesk(sessionId?: string) {
   const { topics, ruleset: pickedRuleset, pickRuleset, addTopic } = useHistory(userId);
   const [draft, setDraft] = useState("");
   const [switching, setSwitching] = useState(false);
+  /** Messages that failed to send before the latest question. eve lists them after it, as if they were newer. */
+  const [superseded, setSuperseded] = useState<ReadonlySet<string>>(new Set());
   const fieldRef = useRef<HTMLTextAreaElement>(null);
   /** The question that starts a topic, until eve gives the topic its ID. */
   const opening = useRef<Omit<Topic, "sessionId">>(undefined);
@@ -32,7 +34,7 @@ export function useRulingDesk(sessionId?: string) {
   });
 
   const activeTopicId = agent.session?.sessionId;
-  const turns = toTurns(agent.messages);
+  const turns = toTurns(agent.messages.filter(({ id }) => !superseded.has(id)));
   const [current, ...earlier] = turns.toReversed();
   const resuming = agent.status === "resuming";
   const working = activeTurn(agent.view) !== undefined || agent.status === "busy";
@@ -48,6 +50,7 @@ export function useRulingDesk(sessionId?: string) {
 
   function ask(question: string) {
     if (!question || resuming || !game.indexed) return;
+    setSuperseded(new Set(agent.messages.flatMap(({ id, metadata }) => (metadata?.status === "failed" ? [id] : []))));
     setDraft("");
     setSwitching(false);
     scrollTo({ top: 0 });
