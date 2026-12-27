@@ -1,8 +1,8 @@
 ---
 version: 1
 slug: "app-chat-tsx"
-primary_target: "app/chat.tsx"
-related_targets: ["app/page.tsx"]
+primary_target: "src/_pages/ruling-desk/ui/ruling-desk-page.tsx"
+related_targets: ["app/page.tsx", "src/widgets/land/ui/land.tsx", "src/widgets/desk/ui/desk.tsx"]
 ---
 
 # Ruling desk

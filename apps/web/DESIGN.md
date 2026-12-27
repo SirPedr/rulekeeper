@@ -118,14 +118,14 @@ Capsules for controls and references, a large radius for the field, and one orga
 
 ## Components
 
-- **Coast** (`app/coast.tsx`): a spline through seven values per game. It redraws when the game changes, moves like a tide while the rulebook is searched, then settles. With reduced motion it changes at once.
+- **Coast** (`src/widgets/land/ui/coast.tsx`): a spline through seven values per game. It redraws when the game changes, moves like a tide while the rulebook is searched, then settles. With reduced motion it changes at once.
 - **Buttons:** solid ink for the main action on land, otherwise a 1.5px outline. Focus is a 2.5px outline in the text colour.
 - **Question field:** the send button turns yellow once there is text, and becomes Stop while an answer is written.
 - **Page capsules:** small and inline after each statement, then larger at the end with the section name.
 
 ## Do's and Don'ts
 
-- **Do** give every new game its own coast and mark colour in `app/rulesets.ts` and `app/globals.css`.
+- **Do** give every new game its own coast and mark colour in `src/entities/ruleset/model/rulesets.ts`.
 - **Do** keep the ruling's first sentence as the largest text on the ground.
 - **Don't** recolour the land per game. Yellow is the brand.
 - **Don't** put reading text on the land, or decoration on the ground.

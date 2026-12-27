@@ -144,7 +144,7 @@
       },
       {
         "name": "tide",
-        "value": "requestAnimationFrame in app/coast.tsx",
+        "value": "requestAnimationFrame in src/widgets/land/ui/coast.tsx",
         "purpose": "The coast while the rulebook is searched."
       }
     ],

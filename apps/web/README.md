@@ -16,7 +16,7 @@ The model is set in `agent/agent.ts`, along with the most tokens one conversatio
 
 ## Games
 
-`app/rulesets.ts` lists the games. After [adding a ruleset](../rulekeeper/README.md#add-rules) to the MCP server, set `indexed: true` on the game with the same ID. Games without a rulebook can be picked but not asked about.
+`src/entities/ruleset/model/rulesets.ts` lists the games. After [adding a ruleset](../rulekeeper/README.md#add-rules) to the MCP server, set `indexed: true` on the game with the same ID. Games without a rulebook can be picked but not asked about.
 
 Earlier questions are listed per device, from `localStorage`.
 
