@@ -12,6 +12,7 @@
     "dev": "MCP_URL=http://localhost:8787/mcp pnpm -r --parallel --if-present run dev",
     "lint": "pnpm -r --if-present run lint",
     "test": "pnpm -r --if-present run test",
+    "test:coverage": "pnpm -r --if-present run test:coverage",
     "typecheck": "pnpm -r --if-present run typecheck"
   }
 }

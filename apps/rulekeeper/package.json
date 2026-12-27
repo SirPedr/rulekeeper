@@ -13,6 +13,8 @@
     "dev": "wrangler dev --port 8787",
     "ingest": "node scripts/ingest.ts",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
     "typecheck": "wrangler types && tsc"
   },
   "dependencies": {
@@ -23,9 +25,12 @@
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.13.2",
+    "@msw/cloudflare": "^0.2.0",
     "@types/node": "^22.20.8",
+    "@vitest/coverage-istanbul": "catalog:",
+    "msw": "catalog:",
     "typescript": "^7.1.2",
-    "vitest": "^5.1.2",
+    "vitest": "catalog:",
     "wrangler": "^4.177.0"
   }
 }

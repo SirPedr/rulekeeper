@@ -1,6 +1,10 @@
 packages:
   - "apps/*"
   - "packages/*"
+catalog:
+  "@vitest/coverage-istanbul": ^5.1.2
+  msw: ^3.0.13
+  vitest: ^5.1.2
 allowBuilds:
   esbuild: true
   workerd: true
