@@ -10,7 +10,7 @@
     "build": "wrangler deploy --dry-run --outdir dist",
     "convert": "uv run --project ../../packages/pdf-to-markdown ../../packages/pdf-to-markdown/convert.py rules",
     "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --port 8787",
     "ingest": "node scripts/ingest.ts",
     "test": "vitest run",
     "typecheck": "wrangler types && tsc"

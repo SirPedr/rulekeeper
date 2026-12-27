@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "dev": "pnpm -r --parallel --if-present run dev",
+    "dev": "MCP_URL=http://localhost:8787/mcp pnpm -r --parallel --if-present run dev",
     "lint": "pnpm -r --if-present run lint",
     "test": "pnpm -r --if-present run test",
     "typecheck": "pnpm -r --if-present run typecheck"

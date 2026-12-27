@@ -10,7 +10,7 @@ Needs Node 24 (`nvm use`).
 
 1. Set up [the MCP server](../rulekeeper/README.md), including its `AGENT_TOKEN`.
 2. Copy `.env.example` to `.env.local` and fill it in. Use the same Clerk application and `AGENT_TOKEN` as the MCP server.
-3. Run `pnpm dev` from the repository root to start both, then open <http://localhost:3000>.
+3. Run `pnpm dev` from the repository root to start both, then open <http://localhost:3000>. This always uses the local MCP server, whatever `MCP_URL` is in `.env.local`. To use that `MCP_URL`, run `pnpm dev` here instead.
 
 The model is set in `agent/agent.ts`, along with the most tokens one conversation can use. There is no limit per user yet. The agent's behavior is in `agent/instructions.md`.
 
