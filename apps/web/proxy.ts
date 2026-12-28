@@ -1,4 +1,5 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
+import "@/shared/config";
 
 export default clerkMiddleware(async (auth) => {
   await auth.protect();

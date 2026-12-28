@@ -1,6 +1,6 @@
 import { getRedirectUrl, unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { type NextFetchEvent, NextRequest } from "next/server";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import proxy, { config } from "../../proxy.ts";
 import { serveClerkKeys, sessionToken } from "./support/clerk.ts";
 
@@ -27,6 +27,17 @@ it("lets a signed-in user through", async () => {
 
   expect(response.status).toBe(200);
   expect(getRedirectUrl(response)).toBeNull();
+});
+
+it("finishes signing in at Clerk, even when Vercel knows the project by its vercel.app address", async () => {
+  vi.stubEnv("VERCEL_TARGET_ENV", "production");
+  vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "rules.vercel.app");
+
+  // Just back from Clerk's sign-in page: Clerk knows the visitor, but this site has no session yet.
+  const response = await open("https://rules.example.com/", "__client_uat=1");
+
+  const { origin, pathname } = new URL(getRedirectUrl(response)!);
+  expect(origin + pathname).toBe("https://clerk.example.com/v1/client/handshake");
 });
 
 it("guards every page, but not static files or the agent's own routes", () => {
