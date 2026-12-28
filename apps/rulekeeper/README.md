@@ -44,6 +44,10 @@ To add a ruleset, add it to `RULESETS` in `src/rules.ts`.
 
 ## Deploy
 
+Pushing to `main` deploys the server when CI passes and something it runs has changed. The token for that is `CLOUDFLARE_API_TOKEN` in the repository's `mcp` environment on GitHub. Rules aren't part of a deploy: [index them](#add-rules) yourself.
+
+To set up a new deployment by hand:
+
 `MCP_URL` is the exact public endpoint, `https://mcp.rulekeeper.stacksorcery.dev/mcp`. Its domain is set under `routes` in `wrangler.jsonc`. Clerk issues tokens for that URL only.
 
 ```sh

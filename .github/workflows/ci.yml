@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# One push at a time, so an older commit never deploys over a newer one. If several pushes wait, only the newest runs,
+# and it deploys everything the others changed.
+concurrency:
+  group: ${{ github.workflow }}
+
 jobs:
   node:
     name: ${{ matrix.script }}
@@ -45,3 +50,110 @@ jobs:
           enable-cache: false
       - run: uv lock --check
       - run: uvx ruff@0.17.8 check
+
+  changes:
+    name: find changed apps
+    needs: [node, python]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      mcp: ${{ steps.compare.outputs.mcp }}
+      web: ${{ steps.compare.outputs.web }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          require-lockfile: true
+      # Compares with each app's last successful deploy, not the previous commit, so a change whose CI or deploy failed
+      # goes out with the next commit that passes. GitHub records a deploy for every job that has an `environment`.
+      - id: compare
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TURBO_TELEMETRY_DISABLED: 1
+        run: |
+          for app in mcp web; do
+            deployed=$(gh api graphql -F owner="$GITHUB_REPOSITORY_OWNER" -F repo="${GITHUB_REPOSITORY#*/}" -F app="$app" \
+              -f query='query($owner: String!, $repo: String!, $app: String!) {
+                repository(owner: $owner, name: $repo) {
+                  deployments(environments: [$app], first: 50, orderBy: { field: CREATED_AT, direction: DESC }) {
+                    nodes { state commitOid }
+                  }
+                }
+              }' --jq 'first(.data.repository.deployments.nodes[] | select(.state == "ACTIVE") | .commitOid) // ""')
+            if [ -z "$deployed" ]; then
+              changed=true
+            elif git merge-base --is-ancestor HEAD "$deployed" 2>/dev/null; then
+              # This commit or a newer one is already live, as when an old run is started again.
+              changed=false
+            else
+              # Not through pnpm, which can print install messages before the JSON.
+              changed=$(node_modules/.bin/turbo query affected --tasks build --packages "@rulekeeper/$app" \
+                --base "$deployed" --head HEAD | jq '.data.affectedTasks.length > 0')
+            fi
+            echo "$app=$changed" >> "$GITHUB_OUTPUT"
+            echo "$app: changed=$changed since ${deployed:-the beginning}" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
+  deploy-mcp:
+    name: deploy MCP server
+    needs: changes
+    if: needs.changes.outputs.mcp == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: mcp
+      url: https://mcp.rulekeeper.stacksorcery.dev/mcp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          require-lockfile: true
+      - run: pnpm --filter @rulekeeper/mcp run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Check that it answers
+        run: >
+          curl --fail --silent --show-error --max-time 10 --retry 5 --retry-all-errors
+          https://mcp.rulekeeper.stacksorcery.dev/.well-known/oauth-protected-resource/mcp
+
+  # After the MCP server, because the web app's agent calls it.
+  deploy-web:
+    name: deploy web app
+    needs: [changes, deploy-mcp]
+    if: ${{ !cancelled() && needs.changes.outputs.web == 'true' && needs.deploy-mcp.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    environment:
+      name: web
+      url: https://rulekeeper.stacksorcery.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Trades this job's GitHub identity for a short-lived Vercel token, so there is no Vercel secret to store.
+      - uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+      # Vercel builds it with the project's own settings and variables.
+      - run: npx --yes vercel@69.10.0 deploy --prod --yes
+        env:
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      - name: Check that the agent answers
+        run: >
+          curl --fail --silent --show-error --max-time 10 --retry 5 --retry-all-errors
+          https://rulekeeper.stacksorcery.dev/eve/v1/health

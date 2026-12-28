@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  // CI asks turbo which apps changed since their last deploy, and deploys those. See .github/workflows/ci.yml.
+  // Inputs leave out files that never reach production.
+  "futureFlags": { "affectedUsingTaskInputs": true },
+  "globalDependencies": ["pnpm-workspace.yaml"],
+  "tasks": {
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "!*.md", "!test/**", "!vitest.config.ts", "!.impeccable/**"]
+    }
+  }
+}

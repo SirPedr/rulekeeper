@@ -22,6 +22,10 @@ Earlier questions are listed per device, from `localStorage`.
 
 ## Deploy
 
+Pushing to `main` deploys the web app when CI passes and something it runs has changed. If the MCP server changed too, it goes first. GitHub signs in to Vercel through an OIDC policy, so there is no token to renew. Vercel's own Git deployments are off in `vercel.json`. After changing a variable in Vercel, redeploy from its dashboard.
+
+To set up a new deployment by hand:
+
 Deploy the MCP server first. Then create a Vercel project with `apps/web` as its root directory and set:
 
 - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`
